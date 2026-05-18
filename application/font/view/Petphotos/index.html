@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>宠物相册 - 宠物之家</title>
+
+	<!-- 引入现代UI样式 -->
+	<link rel="stylesheet" href="/static/css/modern/theme.css">
+
+	<style>
+		/* 相册页面专属样式 */
+		.page {
+			padding-top: 0;
+		}
+
+		.page-container {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: var(--space-3xl) var(--space-lg) 64px;
+		}
+
+		.page-header {
+			text-align: center;
+			margin-bottom: var(--space-3xl);
+		}
+
+		/* 品种分组 */
+		.breed-section {
+			background: linear-gradient(135deg, #fdfcfb 0%, #f8f4f0 100%);
+			border-radius: var(--radius-xl);
+			padding: var(--space-2xl);
+			margin-bottom: var(--space-3xl);
+			border: 1px solid var(--color-border);
+		}
+
+		.breed-header {
+			display: flex;
+			align-items: center;
+			gap: var(--space-xl);
+			margin-bottom: var(--space-2xl);
+		}
+
+		.breed-avatar {
+			width: 120px;
+			height: 120px;
+			border-radius: 50%;
+			object-fit: cover;
+			border: 4px solid #fff;
+			box-shadow: var(--shadow-md);
+		}
+
+		.breed-info {
+			flex: 1;
+		}
+
+		.breed-name {
+			font-size: var(--font-size-2xl);
+			font-weight: var(--font-weight-bold);
+			color: var(--color-primary);
+			margin: 0 0 var(--space-sm) 0;
+		}
+
+		.breed-desc {
+			font-size: var(--font-size-base);
+			color: var(--color-text-light);
+			margin: 0;
+		}
+
+		/* 照片网格 */
+		.photo-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+			gap: var(--space-xl);
+			background: #fff;
+			padding: var(--space-xl);
+			border-radius: var(--radius-lg);
+		}
+
+		.photo-card {
+			background: var(--color-card);
+			border-radius: var(--radius-lg);
+			overflow: hidden;
+			border: 1px solid var(--color-border);
+			box-shadow: var(--shadow-xs);
+			transition: transform var(--transition-base) var(--ease-out),
+			            box-shadow var(--transition-base) var(--ease-out);
+			cursor: pointer;
+		}
+
+		.photo-card:hover {
+			transform: translateY(-4px);
+			box-shadow: var(--shadow-md);
+		}
+
+		.photo-card__img {
+			width: 100%;
+			height: 200px;
+			object-fit: cover;
+			display: block;
+		}
+
+		.photo-card__info {
+			padding: var(--space-md);
+		}
+
+		.photo-card__title {
+			font-size: var(--font-size-base);
+			font-weight: var(--font-weight-semibold);
+			color: var(--color-text-secondary);
+			margin: 0 0 var(--space-xs) 0;
+		}
+
+		.photo-card__breed {
+			font-size: var(--font-size-sm);
+			color: var(--color-text-light);
+			margin: 0;
+		}
+
+		/* 响应式 */
+		@media (max-width: 768px) {
+			.breed-header {
+				flex-direction: column;
+				text-align: center;
+			}
+
+			.breed-avatar {
+				width: 100px;
+				height: 100px;
+			}
+
+			.photo-grid {
+				grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+				gap: var(--space-md);
+			}
+		}
+	</style>
+</head>
+<body>
+	<!-- 导航栏 -->
+	<nav class="navbar">
+		<div class="navbar__container">
+			<a href="{:url('Home/index')}" class="navbar__brand">
+				<img src="/imgs/logo.svg" alt="宠物之家">
+				<span class="navbar__brand-text">🐾 宠物之家</span>
+			</a>
+			<ul class="navbar__nav">
+				<li><a href="{:url('Home/index')}">首页</a></li>
+				<li><a href="{:url('Goods/index')}">宠物商城</a></li>
+				<li><a href="{:url('Forum/index')}">宠物论坛</a></li>
+				<li><a href="{:url('Petphotos/index')}" class="active">宠物相册</a></li>
+				<li><a href="{:url('Doctors/index')}">医生风采</a></li>
+				<li><a href="{:url('Ai/index')}">AI 助手</a></li>
+				<li><a href="{:url('Personal/index')}">个人中心</a></li>
+				<li><a href="{:url('logOut')}">退出</a></li>
+			</ul>
+		</div>
+	</nav>
+
+	<!-- 主内容区 -->
+	<div class="page-container">
+		<!-- 页面头部 -->
+		<div class="page-header">
+			<h1 class="page-title">📸 宠物相册</h1>
+			<p class="page-subtitle">遇见它 → 精选幼犬图册</p>
+		</div>
+
+		{volist name="groups" id="groupPhotos" key="groupName"}
+		<section class="breed-section">
+			<div class="breed-header">
+				<img src="/imgs/{$groupPhotos[0]->img_src}" alt="{$groupName}" class="breed-avatar">
+				<div class="breed-info">
+					<h2 class="breed-name">{$groupName}</h2>
+				</div>
+			</div>
+			<div class="photo-grid">
+				{volist name="groupPhotos" id="photo"}
+				<div class="photo-card">
+					<img src="/imgs/{$photo.img_src}" alt="{$photo.photo_title}" class="photo-card__img">
+					<div class="photo-card__info">
+						<h3 class="photo-card__title">{$photo.photo_title}</h3>
+						<p class="photo-card__breed">品种：{$photo.breed_name}</p>
+					</div>
+				</div>
+				{/volist}
+			</div>
+		</section>
+		{/volist}
+	</div>
+
+	<!-- 底部 -->
+	<footer class="footer">
+		<div class="footer-container">
+			<div class="footer-section">
+				<h4>公司</h4>
+				<p><a href="#">关于我们</a></p>
+				<p><a href="#">联系我们</a></p>
+				<p><a href="#">加入我们</a></p>
+				<p><a href="#">技术博客</a></p>
+			</div>
+			<div class="footer-section">
+				<h4>合作</h4>
+				<p><a href="#">我要投稿</a></p>
+				<p><a href="#">教师合作</a></p>
+				<p><a href="#">高校合作</a></p>
+				<p><a href="#">友情链接</a></p>
+			</div>
+			<div class="footer-section">
+				<h4>联系方式</h4>
+				<p>客服电话：400-123-4567</p>
+				<p>工作时间：9:00-18:00</p>
+			</div>
+		</div>
+	</footer>
+
+	<!-- 备案号 -->
+	<div class="footer-copyright">
+		Copyright @2013-2016 在线教育 | 蜀ICP备00000000号
+	</div>
+
+	<script src="/static/dist/lib/jquery/jquery.js"></script>
+
+	<script>
+		console.log('✅ 宠物相册页面已加载现代UI');
+	</script>
+</body>
+</html>

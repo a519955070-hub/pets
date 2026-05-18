@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>订单管理</title>
+	<link rel="stylesheet" href="/static/layui/css/layui.css">
+	<link rel="stylesheet" href="/static/css/admin-theme.css">
+	<style>
+	.order-actions {
+		display: flex;
+		gap: 8px;
+		align-items: center;
+		justify-content: center;
+		flex-wrap: wrap;
+	}
+	.order-action-link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 46px;
+		height: 30px;
+		padding: 0 10px;
+		border-radius: 8px;
+		font-size: 12px;
+		font-weight: 600;
+		text-decoration: none;
+		border: 1px solid transparent;
+		transition: all 0.15s;
+	}
+	.order-action-link:hover {
+		text-decoration: none;
+		transform: translateY(-1px);
+	}
+	.order-action-primary {
+		background: var(--primary-light);
+		color: var(--primary);
+	}
+	.order-action-primary:hover {
+		background: var(--primary);
+		color: #fff;
+	}
+	.order-action-neutral {
+		background: #DBEAFE;
+		color: #2563EB;
+	}
+	.order-action-neutral:hover {
+		background: #2563EB;
+		color: #fff;
+	}
+	.order-upgrade-tip {
+		margin-bottom: 16px;
+		padding: 14px 16px;
+		background: #FFF7ED;
+		border: 1px solid #FED7AA;
+		border-radius: 10px;
+		color: #9A3412;
+		font-size: 13px;
+	}
+	</style>
+</head>
+<body>
+<div class="admin-layout">
+	<aside class="admin-sidebar">
+		<div class="sidebar-logo">
+			<div class="sidebar-logo-icon">P</div>
+			<div class="sidebar-logo-text">宠物之家<div class="sidebar-logo-sub">后台管理系统</div></div>
+		</div>
+		<div class="sidebar-section-label">概览</div>
+		<ul class="sidebar-nav">
+			<li><a href="{:url('Admin/dashboard')}"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>首页</a></li>
+		</ul>
+		<div class="sidebar-section-label">管理</div>
+		<ul class="sidebar-nav">
+			<li><a href="{:url('Admin/index')}"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>商品管理</a></li>
+			<li><a href="{:url('Pets/index')}"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 5.172C10 3.782 8.423 2.679 6.5 3c-2.823.47-4.113 6.006-4 7 .08.703 1.725 1.722 3.656 1 1.261-.472 1.96-1.45 2.344-2.5"/><path d="M14.267 5.172c0-1.39 1.577-2.493 3.5-2.172 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.96-1.45-2.344-2.5"/><path d="M8 14v.5A3.5 3.5 0 0 0 11.5 18h1a3.5 3.5 0 0 0 3.5-3.5V14"/><path d="M6.5 13.5c1 0 1.5.5 2.5.5s1.5-.5 2.5-.5 1.5.5 2.5.5 1.5-.5 2.5-.5"/></svg></span>宠物管理</a></li>
+			<li><a href="{:url('User/index')}"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>用户管理</a></li>
+			<li><a href="{:url('Doctor/index')}"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M12 14v4M10 16h4"/></svg></span>医生管理</a></li>
+			<li class="active"><a href="{:url('Order/index')}"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>订单管理</a></li>
+			<li><a href="{:url('Logs/index')}"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg></span>日志管理</a></li>
+		</ul>
+		<div class="sidebar-section-label">统计</div>
+		<ul class="sidebar-nav">
+			<li><a href="{:url('Admin/goodsecharts')}"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>商品分析</a></li>
+			<li><a href="{:url('Order/statistics')}"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>订单统计</a></li>
+		</ul>
+		<div class="sidebar-footer">
+			<div class="sidebar-user">
+				<div class="sidebar-user-avatar">A</div>
+				<div class="sidebar-user-info">
+					<div class="sidebar-user-name">管理员</div>
+					<div class="sidebar-user-role">Admin Manager</div>
+				</div>
+				<a href="{:url('logOut')}" class="sidebar-logout" title="退出"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></a>
+			</div>
+		</div>
+	</aside>
+	<main class="admin-main">
+		<header class="top-header">
+			<span class="top-header-title">订单管理</span>
+			<form class="top-header-search" action="" method="get">
+				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+				<input type="text" name="keyword" placeholder="搜索订单/商品/用户..." value="{:input('get.keyword')}">
+			</form>
+			<div class="top-header-actions">
+				<div class="top-header-avatar" title="管理员">A</div>
+			</div>
+		</header>
+		<div class="admin-content">
+			{if condition="!$status_enabled"}
+			<div class="order-upgrade-tip">请先执行 `migrations_order_status.sql`，再启用订单状态管理。</div>
+			{/if}
+			<div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px">
+				<div class="stat-card">
+					<div class="stat-icon stat-icon-orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+					<div class="stat-info"><div class="stat-value">{$total}</div><div class="stat-label">订单总数</div></div>
+				</div>
+				<div class="stat-card">
+					<div class="stat-icon stat-icon-green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+					<div class="stat-info"><div class="stat-value">{$today}</div><div class="stat-label">今日订单</div></div>
+				</div>
+				<div class="stat-card">
+					<div class="stat-icon stat-icon-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+					<div class="stat-info"><div class="stat-value">&yen;{$total_amount}</div><div class="stat-label">订单总额</div></div>
+				</div>
+				<div class="stat-card">
+					<div class="stat-icon stat-icon-purple"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+					<div class="stat-info"><div class="stat-value">&yen;{$avg_amount}</div><div class="stat-label">平均订单额</div></div>
+				</div>
+			</div>
+			<div class="card">
+				<div class="card-header"><span class="card-title">订单列表</span></div>
+				<div class="card-body">
+					<table class="data-table">
+						<thead>
+							<tr>
+								<th>#</th>
+								<th>订单ID</th>
+								<th>购买人</th>
+								<th>账号</th>
+								<th>商品ID</th>
+								<th style="text-align:left;padding-left:20px">商品名称</th>
+								<th>金额</th>
+								<th>状态</th>
+								<th>创建时间</th>
+								<th>操作</th>
+							</tr>
+						</thead>
+						<tbody>
+							{volist name='orders' id='Order' key='key'}
+							<tr>
+								<td>{$key}</td>
+								<td style="color:var(--text-muted)">#{$Order.order_id}</td>
+								<td style="font-weight:500">{$Order.buyer_name}</td>
+								<td>{$Order.buyer_account}</td>
+								<td>{$Order.goods_id}</td>
+								<td style="text-align:left">{$Order.goods_name|htmlspecialchars}</td>
+								<td>&yen;{$Order.order_price}</td>
+								<td><span class="badge-tag {$Order.order_status=='pending'?'badge-pending':($Order.order_status=='paid'?'badge-paid':($Order.order_status=='completed'?'badge-completed':'badge-cancelled'))}">{$Order.order_status=='pending'?'待付款':($Order.order_status=='paid'?'已付款':($Order.order_status=='completed'?'已完成':'已取消'))}</span></td>
+								<td style="color:var(--text-muted)">{$Order.creat_time}</td>
+								<td>
+									<div class="order-actions">
+										{if condition="$status_enabled && $Order.order_status == 'pending'"}
+										<a class="order-action-link order-action-primary" href="{:url('Order/updateStatus',['id'=>$Order.order_id,'status'=>'paid'])}">付款</a>
+										{/if}
+										{if condition="$status_enabled && $Order.order_status != 'completed' && $Order.order_status != 'cancelled'"}
+										<a class="order-action-link order-action-neutral" href="{:url('Order/updateStatus',['id'=>$Order.order_id,'status'=>'completed'])}">完成</a>
+										{/if}
+										{if condition="$status_enabled && $Order.order_status != 'cancelled' && $Order.order_status != 'completed'"}
+										<a class="order-action-link btn-del" style="width:auto;padding:0 10px" href="{:url('Order/updateStatus',['id'=>$Order.order_id,'status'=>'cancelled'])}" onclick="return confirm('确认取消这个订单吗？')">取消</a>
+										{/if}
+										<a class="btn-del" href="javascript:void(0)" onclick="if(confirm('确认删除这个订单吗？'))location.href='delete?id={$Order.order_id}'" title="删除"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></a>
+									</div>
+								</td>
+							</tr>
+							{/volist}
+						</tbody>
+					</table>
+					<div style="padding:16px;text-align:center">{$orders->render()}</div>
+				</div>
+			</div>
+		</div>
+	</main>
+</div>
+<script src="/static/dist/lib/jquery/jquery.js"></script>
+<script src="/static/layui/layui.js"></script>
+</body>
+</html>

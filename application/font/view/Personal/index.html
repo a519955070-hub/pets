@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>个人中心 - 宠物之家</title>
+
+	<!-- 引入现代UI样式 -->
+	<link rel="stylesheet" href="/static/css/modern/theme.css">
+
+	<style>
+		/* 个人中心页面专属样式 */
+		.page {
+			padding-top: 0;
+		}
+
+		.page-container {
+			max-width: 1000px;
+			margin: 0 auto;
+			padding: var(--space-3xl) var(--space-lg) 64px;
+		}
+
+		.personal-layout {
+			display: grid;
+			grid-template-columns: 240px 1fr;
+			gap: var(--space-xl);
+		}
+
+		/* 侧边栏 */
+		.sidebar {
+			background: var(--color-card);
+			border-radius: var(--radius-xl);
+			border: 1px solid var(--color-border);
+			box-shadow: var(--shadow-xs);
+			padding: var(--space-xl);
+			height: fit-content;
+			position: sticky;
+			top: calc(var(--space-3xl) + 80px);
+		}
+
+		.sidebar__title {
+			font-size: var(--font-size-lg);
+			font-weight: var(--font-weight-semibold);
+			color: var(--color-text-secondary);
+			margin: 0 0 var(--space-lg) 0;
+			padding-bottom: var(--space-md);
+			border-bottom: 2px solid var(--color-border);
+		}
+
+		.sidebar__menu {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+		}
+
+		.sidebar__menu li {
+			margin-bottom: var(--space-sm);
+		}
+
+		.sidebar__menu a {
+			display: flex;
+			align-items: center;
+			gap: var(--space-sm);
+			padding: var(--space-md);
+			border-radius: var(--radius-md);
+			color: var(--color-text-tertiary);
+			text-decoration: none;
+			font-size: var(--font-size-base);
+			transition: all var(--transition-fast);
+		}
+
+		.sidebar__menu a:hover,
+		.sidebar__menu a.active {
+			background: var(--color-tag-bg);
+			color: var(--color-primary);
+		}
+
+		.sidebar__menu a .icon {
+			font-size: var(--font-size-lg);
+		}
+
+		/* 主内容区 */
+		.main-content {
+			background: var(--color-card);
+			border-radius: var(--radius-xl);
+			border: 1px solid var(--color-border);
+			box-shadow: var(--shadow-xs);
+			padding: var(--space-2xl);
+		}
+
+		.content-header {
+			display: flex;
+			align-items: center;
+			gap: var(--space-md);
+			margin-bottom: var(--space-2xl);
+			padding-bottom: var(--space-lg);
+			border-bottom: 2px solid var(--color-border);
+		}
+
+		.content-header__icon {
+			font-size: 32px;
+		}
+
+		.content-header__title {
+			font-size: var(--font-size-2xl);
+			font-weight: var(--font-weight-bold);
+			color: var(--color-text-primary);
+			margin: 0;
+		}
+
+		/* 信息列表 */
+		.info-list {
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-xl);
+		}
+
+		.info-item {
+			display: flex;
+			align-items: center;
+		}
+
+		.info-item__label {
+			width: 100px;
+			font-size: var(--font-size-base);
+			font-weight: var(--font-weight-medium);
+			color: var(--color-primary);
+			flex-shrink: 0;
+		}
+
+		.info-item__value {
+			font-size: var(--font-size-base);
+			color: var(--color-text-secondary);
+			flex: 1;
+		}
+
+		/* 操作按钮组 */
+		.action-buttons {
+			display: flex;
+			gap: var(--space-md);
+			margin-top: var(--space-2xl);
+			padding-top: var(--space-xl);
+			border-top: 1px solid var(--color-border);
+			flex-wrap: wrap;
+		}
+
+		.action-buttons .btn {
+			flex: 1;
+			min-width: 140px;
+		}
+
+		/* 响应式 */
+		@media (max-width: 768px) {
+
+			.personal-layout {
+				grid-template-columns: 1fr;
+			}
+
+			.sidebar {
+				position: static;
+			}
+
+			.action-buttons {
+				flex-direction: column;
+			}
+
+			.action-buttons .btn {
+				width: 100%;
+			}
+		}
+	</style>
+</head>
+<body>
+	<!-- 导航栏 -->
+	<nav class="navbar">
+		<div class="navbar__container">
+			<a href="{:url('Home/index')}" class="navbar__brand">
+				<img src="/imgs/logo.svg" alt="宠物之家">
+				<span class="navbar__brand-text">🐾 宠物之家</span>
+			</a>
+			<ul class="navbar__nav">
+				<li><a href="{:url('Home/index')}">首页</a></li>
+				<li><a href="{:url('Goods/index')}">宠物商城</a></li>
+				<li><a href="{:url('Forum/index')}">宠物论坛</a></li>
+				<li><a href="{:url('Petphotos/index')}">宠物相册</a></li>
+				<li><a href="{:url('Doctors/index')}">医生风采</a></li>
+				<li><a href="{:url('Ai/index')}">AI 助手</a></li>
+				<li><a href="{:url('Personal/index')}" class="active">个人中心</a></li>
+				<li><a href="{:url('logOut')}">退出</a></li>
+			</ul>
+		</div>
+	</nav>
+
+	<!-- 主内容区 -->
+	<div class="page-container">
+		<div class="personal-layout">
+			<!-- 侧边栏 -->
+			<aside class="sidebar">
+				<h2 class="sidebar__title">个人中心</h2>
+				<ul class="sidebar__menu">
+					<li>
+						<a href="{:url('Personal/index')}" class="active">
+							<span class="icon">👤</span>
+							我的信息
+						</a>
+					</li>
+					<li>
+						<a href="{:url('Orders/index')}">
+							<span class="icon">📦</span>
+							我的订单
+						</a>
+					</li>
+				</ul>
+			</aside>
+
+			<!-- 主内容 -->
+			<main class="main-content">
+				<div class="content-header">
+					<span class="content-header__icon">👤</span>
+					<h1 class="content-header__title">我的信息</h1>
+				</div>
+
+				<div class="info-list">
+					<div class="info-item">
+						<div class="info-item__label">昵称：</div>
+						<div class="info-item__value">{$myuser.user_name|htmlspecialchars}</div>
+					</div>
+
+					<div class="info-item">
+						<div class="info-item__label">用户名：</div>
+						<div class="info-item__value">{$myuser.user_account|htmlspecialchars}</div>
+					</div>
+
+					<div class="info-item">
+						<div class="info-item__label">性别：</div>
+						<div class="info-item__value">{$myuser.user_sex == 0 ? '男' : '女'}</div>
+					</div>
+
+					<div class="info-item">
+						<div class="info-item__label">余额：</div>
+						<div class="info-item__value">
+							<span class="text-brand" style="font-size: var(--font-size-xl); font-weight: var(--font-weight-bold);">
+								¥{$myuser.user_balance}
+							</span>
+						</div>
+					</div>
+
+					<div class="info-item">
+						<div class="info-item__label">电话：</div>
+						<div class="info-item__value">{$myuser.user_phone|htmlspecialchars}</div>
+					</div>
+
+					<div class="info-item">
+						<div class="info-item__label">邮箱：</div>
+						<div class="info-item__value">{$myuser.user_email|htmlspecialchars}</div>
+					</div>
+				</div>
+
+				<div class="action-buttons">
+					<button class="btn btn-primary" onclick="showEdit({$myuser.user_id})">
+						修改信息
+					</button>
+					<button class="btn btn-outline" onclick="showPwd({$myuser.user_id})">
+						修改密码
+					</button>
+					<button class="btn btn-primary-gradient" onclick="showMoney({$myuser.user_id})">
+						充值余额
+					</button>
+				</div>
+			</main>
+		</div>
+	</div>
+
+	<!-- 底部 -->
+	<footer class="footer">
+		<div class="footer-container">
+			<div class="footer-section">
+				<h4>公司</h4>
+				<p><a href="#">关于我们</a></p>
+				<p><a href="#">联系我们</a></p>
+				<p><a href="#">加入我们</a></p>
+				<p><a href="#">技术博客</a></p>
+			</div>
+			<div class="footer-section">
+				<h4>合作</h4>
+				<p><a href="#">我要投稿</a></p>
+				<p><a href="#">教师合作</a></p>
+				<p><a href="#">高校合作</a></p>
+				<p><a href="#">友情链接</a></p>
+			</div>
+			<div class="footer-section">
+				<h4>联系方式</h4>
+				<p>客服电话：400-123-4567</p>
+				<p>工作时间：9:00-18:00</p>
+			</div>
+		</div>
+	</footer>
+
+	<!-- 备案号 -->
+	<div class="footer-copyright">
+		Copyright @2013-2016 在线教育 | 蜀ICP备00000000号
+	</div>
+
+	<script src="/static/dist/lib/jquery/jquery.js"></script>
+	<script src="/static/layui/layui.js"></script>
+
+	<script>
+		// 修改信息
+		function showEdit(id) {
+			layer.open({
+				type: 2,
+				scrollbar: false,
+				title: '修改信息',
+				area: ['600px', '340px'],
+				content: "{:url('Personal/edit')}?id=" + id,
+				success: function(layero, index) {
+					layer.iframeAuto(index);
+				}
+			});
+		}
+
+		// 修改密码
+		function showPwd(id) {
+			layer.open({
+				type: 2,
+				scrollbar: false,
+				title: '修改密码',
+				area: ['600px', '340px'],
+				content: "{:url('Personal/pwd')}?id=" + id,
+				success: function(layero, index) {
+					layer.iframeAuto(index);
+				}
+			});
+		}
+
+		// 充值余额
+		function showMoney(id) {
+			layer.open({
+				type: 2,
+				scrollbar: false,
+				title: '充值余额',
+				area: ['600px', '340px'],
+				content: "{:url('Personal/money')}?id=" + id,
+				success: function(layero, index) {
+					layer.iframeAuto(index);
+				}
+			});
+		}
+
+		console.log('✅ 个人中心页面已加载现代UI');
+	</script>
+</body>
+</html>

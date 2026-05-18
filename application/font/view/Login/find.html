@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>找回密码</title>
+	<link rel="stylesheet" href="/static/css/modern/theme.css">
+
+	<style>
+		body {
+			margin: 0;
+			padding: var(--space-xl);
+			background: var(--color-bg);
+		}
+
+		.modal-form {
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-lg);
+		}
+
+		.form-group {
+			margin-bottom: var(--space-lg);
+		}
+
+		.form-label {
+			display: block;
+			font-size: var(--font-size-sm);
+			font-weight: var(--font-weight-medium);
+			color: var(--color-text-secondary);
+			margin-bottom: var(--space-sm);
+		}
+
+		.input {
+			width: 100%;
+			padding: 10px 12px;
+			border: 2px solid var(--color-border);
+			border-radius: var(--radius-md);
+			background: var(--color-card);
+			font-size: var(--font-size-base);
+			color: var(--color-text-secondary);
+			box-sizing: border-box;
+			transition: border-color var(--transition-fast);
+		}
+
+		.input:focus {
+			outline: none;
+			border-color: var(--color-primary);
+		}
+
+		.input::placeholder {
+			color: var(--color-text-hint);
+		}
+
+		.captcha-row {
+			display: flex;
+			gap: var(--space-md);
+			align-items: center;
+		}
+
+		.captcha-row .input {
+			flex: 1;
+		}
+
+		.captcha-img {
+			width: 120px;
+			height: 44px;
+			border: 2px solid var(--color-border);
+			border-radius: var(--radius-md);
+			cursor: pointer;
+		}
+
+		.btn {
+			width: 100%;
+			padding: 12px 24px;
+			border: none;
+			border-radius: var(--radius-md);
+			font-size: var(--font-size-base);
+			font-weight: var(--font-weight-semibold);
+			cursor: pointer;
+			transition: all var(--transition-fast);
+			margin-top: var(--space-lg);
+		}
+
+		.btn-primary {
+			background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+			color: #fff;
+		}
+
+		.btn-primary:hover {
+			opacity: 0.9;
+			transform: translateY(-1px);
+		}
+	</style>
+</head>
+<body>
+	<form action="findpwd" method="post" id="findform" class="modal-form">
+		<div class="form-group">
+			<label class="form-label">用户名</label>
+			<input type="text" class="input" name="userAccount" id="userAccount" placeholder="请输入用户名">
+		</div>
+
+		<div class="form-group">
+			<label class="form-label">手机号</label>
+			<input type="text" class="input" name="userPhone" id="userPhone" placeholder="请输入手机号">
+		</div>
+
+		<div class="form-group">
+			<label class="form-label">新密码</label>
+			<input type="password" class="input" name="userNpwd" id="userNpwd" placeholder="请输入新密码">
+		</div>
+
+		<div class="form-group">
+			<label class="form-label">新交易密码</label>
+			<input type="password" class="input" name="userNrpwd" id="userNrpwd" placeholder="请输入新交易密码">
+		</div>
+
+		<div class="form-group captcha-row">
+			<input type="text" class="input" name="verify" id="verify" placeholder="请输入验证码">
+			<img src="{:url('verify')}" id="captcha" class="captcha-img" alt="captcha" title="点击刷新验证码">
+		</div>
+
+		<button class="btn btn-primary" onclick="sure()" type="button">重置密码</button>
+	</form>
+
+	<script src="/static/dist/lib/jquery/jquery.js"></script>
+	<script src="/static/layui/layui.js"></script>
+
+	<script>
+		function sure() {
+			if ($('#verify').val() == '') {
+				layer.msg('请输入验证码');
+				return;
+			}
+
+			$.ajax({
+				type: 'post',
+				url: $('#findform').attr('action'),
+				data: $('#findform').serialize(),
+				success: function(data) {
+					var msg = String(data || '');
+					var ok = msg.indexOf('成功') !== -1;
+					layer.msg(msg, { time: 1000 }, function() {
+						if (ok) {
+							parent.location.href = parent.location.href;
+						}
+					});
+					if (!ok) {
+						$('#verify').val('').focus();
+					}
+					$('#captcha').trigger('click');
+				}
+			});
+		}
+
+		$('#captcha').click(function() {
+			this.src = "{:url('verify')}?" + Math.random();
+		});
+	</script>
+</body>
+</html>

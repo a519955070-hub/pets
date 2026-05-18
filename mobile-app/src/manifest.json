@@ -1,0 +1,24 @@
+{
+  "name": "pets-mobile-app",
+  "appid": "__UNI__PETS_APP",
+  "description": "Mobile client scaffold for the pets project",
+  "versionName": "0.1.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "networkTimeout": {
+    "request": 10000,
+    "connectSocket": 10000,
+    "uploadFile": 10000,
+    "downloadFile": 10000
+  },
+  "app-plus": {
+    "usingComponents": true
+  },
+  "h5": {
+    "title": "Pets App",
+    "router": {
+      "mode": "hash"
+    },
+    "template": "template.h5.html"
+  }
+}

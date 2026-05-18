@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>医生风采 - 宠物之家</title>
+
+	<!-- 引入现代UI样式 -->
+	<link rel="stylesheet" href="/static/css/modern/theme.css">
+
+	<style>
+		/* 医生页面专属样式 */
+		.page {
+			padding-top: 0;
+		}
+
+		.page-container {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: var(--space-3xl) var(--space-lg) 64px;
+		}
+
+		.page-header {
+			text-align: center;
+			margin-bottom: var(--space-3xl);
+		}
+
+		/* 医生卡片网格 */
+		.doctors-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+			gap: var(--space-2xl);
+		}
+
+		.doctor-card {
+			background: var(--color-card);
+			border-radius: var(--radius-xl);
+			border: 1px solid var(--color-border);
+			box-shadow: var(--shadow-xs);
+			overflow: hidden;
+			transition: transform var(--transition-base) var(--ease-out),
+			            box-shadow var(--transition-base) var(--ease-out);
+		}
+
+		.doctor-card:hover {
+			transform: translateY(-6px);
+			box-shadow: var(--shadow-lg);
+		}
+
+		.doctor-card__img-wrap {
+			position: relative;
+			aspect-ratio: 2 / 3;
+			overflow: hidden;
+			background: linear-gradient(135deg, #fdfcfb 0%, #f8f4f0 100%);
+		}
+
+		.doctor-card__img-wrap img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			transition: transform 0.35s var(--ease-out);
+		}
+
+		.doctor-card:hover .doctor-card__img-wrap img {
+			transform: scale(1.05);
+		}
+
+		.doctor-card__body {
+			padding: var(--space-xl);
+			text-align: center;
+		}
+
+		.doctor-card__name {
+			font-size: var(--font-size-xl);
+			font-weight: var(--font-weight-bold);
+			color: var(--color-text-primary);
+			margin: 0 0 var(--space-sm) 0;
+		}
+
+		.doctor-card__profile {
+			font-size: var(--font-size-base);
+			color: var(--color-text-light);
+			margin: 0 0 var(--space-lg) 0;
+			line-height: 1.6;
+		}
+
+		.doctor-card__contact {
+			display: flex;
+			justify-content: center;
+			gap: var(--space-md);
+			padding-top: var(--space-md);
+			border-top: 1px solid var(--color-border);
+		}
+
+		.contact-icon {
+			width: 36px;
+			height: 36px;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background: var(--color-tag-bg);
+			color: var(--color-primary);
+			font-size: var(--font-size-lg);
+			transition: all var(--transition-fast);
+			cursor: pointer;
+		}
+
+		.contact-icon:hover {
+			background: var(--color-primary);
+			color: #fff;
+			transform: translateY(-2px);
+		}
+
+		/* 响应式 */
+		@media (max-width: 768px) {
+			.doctors-grid {
+				grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+				gap: var(--space-lg);
+			}
+		}
+	</style>
+</head>
+<body>
+	<!-- 导航栏 -->
+	<nav class="navbar">
+		<div class="navbar__container">
+			<a href="{:url('Home/index')}" class="navbar__brand">
+				<img src="/imgs/logo.svg" alt="宠物之家">
+				<span class="navbar__brand-text">🐾 宠物之家</span>
+			</a>
+			<ul class="navbar__nav">
+				<li><a href="{:url('Home/index')}">首页</a></li>
+				<li><a href="{:url('Goods/index')}">宠物商城</a></li>
+				<li><a href="{:url('Forum/index')}">宠物论坛</a></li>
+				<li><a href="{:url('Petphotos/index')}">宠物相册</a></li>
+				<li><a href="{:url('Doctors/index')}" class="active">医生风采</a></li>
+				<li><a href="{:url('Ai/index')}">AI 助手</a></li>
+				<li><a href="{:url('Personal/index')}">个人中心</a></li>
+				<li><a href="{:url('logOut')}">退出</a></li>
+			</ul>
+		</div>
+	</nav>
+
+	<!-- 主内容区 -->
+	<div class="page-container">
+		<!-- 页面头部 -->
+		<div class="page-header">
+			<h1 class="page-title">👨‍⚕️ 医生风采</h1>
+			<p class="page-subtitle">宠物之家医生经验丰富，还您的宠物康复</p>
+		</div>
+
+		<!-- 医生卡片网格 -->
+		<div class="doctors-grid">
+			{volist name='doctor' id='Doctor'}
+			<div class="doctor-card">
+				<div class="doctor-card__img-wrap">
+					<img src="/imgs/{$Doctor.img_src}" alt="{$Doctor.doctor_name}">
+				</div>
+				<div class="doctor-card__body">
+					<h3 class="doctor-card__name">{$Doctor.doctor_name}</h3>
+					<p class="doctor-card__profile">{$Doctor.doctor_profile}</p>
+					<div class="doctor-card__contact">
+						<div class="contact-icon" title="QQ咨询">💬</div>
+						<div class="contact-icon" title="微信咨询">📱</div>
+						<div class="contact-icon" title="电话咨询">📞</div>
+					</div>
+				</div>
+			</div>
+			{/volist}
+		</div>
+
+		<!-- 空状态 -->
+		{empty name='doctor'}
+		<div class="empty-state">
+			<div class="empty-state__icon">👨‍⚕️</div>
+			<p class="empty-state__text">暂无医生信息</p>
+		</div>
+		{/empty}
+	</div>
+
+	<!-- 底部 -->
+	<footer class="footer">
+		<div class="footer-container">
+			<div class="footer-section">
+				<h4>公司</h4>
+				<p><a href="#">关于我们</a></p>
+				<p><a href="#">联系我们</a></p>
+				<p><a href="#">加入我们</a></p>
+				<p><a href="#">技术博客</a></p>
+			</div>
+			<div class="footer-section">
+				<h4>合作</h4>
+				<p><a href="#">我要投稿</a></p>
+				<p><a href="#">教师合作</a></p>
+				<p><a href="#">高校合作</a></p>
+				<p><a href="#">友情链接</a></p>
+			</div>
+			<div class="footer-section">
+				<h4>联系方式</h4>
+				<p>客服电话：400-123-4567</p>
+				<p>工作时间：9:00-18:00</p>
+			</div>
+		</div>
+	</footer>
+
+	<!-- 备案号 -->
+	<div class="footer-copyright">
+		Copyright @2013-2016 在线教育 | 蜀ICP备00000000号
+	</div>
+
+	<script src="/static/dist/lib/jquery/jquery.js"></script>
+	<script src="/static/layui/layui.js"></script>
+
+	<script>
+		console.log('✅ 医生风采页面已加载现代UI');
+	</script>
+</body>
+</html>

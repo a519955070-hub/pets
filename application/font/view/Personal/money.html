@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>充值余额</title>
+	<link rel="stylesheet" href="/static/css/modern/theme.css">
+
+	<style>
+		body {
+			margin: 0;
+			padding: var(--space-xl);
+			background: var(--color-bg);
+		}
+
+		.modal-form {
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-lg);
+		}
+
+		.form-group {
+			margin-bottom: var(--space-lg);
+		}
+
+		.form-label {
+			display: block;
+			font-size: var(--font-size-sm);
+			font-weight: var(--font-weight-medium);
+			color: var(--color-text-secondary);
+			margin-bottom: var(--space-sm);
+		}
+
+		.input {
+			width: 100%;
+			padding: 10px 12px;
+			border: 2px solid var(--color-border);
+			border-radius: var(--radius-md);
+			background: var(--color-card);
+			font-size: var(--font-size-base);
+			color: var(--color-text-secondary);
+			box-sizing: border-box;
+			transition: border-color var(--transition-fast);
+		}
+
+		.input:focus {
+			outline: none;
+			border-color: var(--color-primary);
+		}
+
+		.input::placeholder {
+			color: var(--color-text-hint);
+		}
+
+		.btn-group {
+			display: flex;
+			gap: var(--space-md);
+			margin-top: var(--space-lg);
+		}
+
+		.btn {
+			flex: 1;
+			padding: 12px 24px;
+			border: none;
+			border-radius: var(--radius-md);
+			font-size: var(--font-size-base);
+			font-weight: var(--font-weight-semibold);
+			cursor: pointer;
+			transition: all var(--transition-fast);
+		}
+
+		.btn-primary {
+			background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+			color: #fff;
+		}
+
+		.btn-primary:hover {
+			opacity: 0.9;
+			transform: translateY(-1px);
+		}
+
+		.btn-outline {
+			background: transparent;
+			border: 2px solid var(--color-border);
+			color: var(--color-text-tertiary);
+		}
+
+		.btn-outline:hover {
+			border-color: var(--color-primary);
+			color: var(--color-primary);
+		}
+	</style>
+</head>
+<body>
+	<form action="addmoney" method="post" id="addform" class="modal-form">
+		<input type="hidden" name="userId" value="{$User.user_id}" />
+
+		<div class="form-group">
+			<label class="form-label">充值余额</label>
+			<input type="number" class="input" name="userBalance" placeholder="请输入充值金额" step="0.01" min="0">
+		</div>
+
+		<div class="form-group">
+			<label class="form-label">密码</label>
+			<input type="password" class="input" name="userPwd" placeholder="请输入密码">
+		</div>
+
+		<div class="form-group">
+			<label class="form-label">交易密码</label>
+			<input type="password" class="input" name="userRpwd" placeholder="请输入交易密码">
+		</div>
+
+		<div class="btn-group">
+			<button class="btn btn-primary" onclick="sure()" type="button">提交</button>
+			<button class="btn btn-outline" onclick="back()" type="button">返回</button>
+		</div>
+	</form>
+
+	<script src="/static/dist/lib/jquery/jquery.js"></script>
+	<script src="/static/layui/layui.js"></script>
+
+	<script>
+		function sure() {
+			$.ajax({
+				type: 'post',
+				url: $('#addform').attr('action'),
+				data: $('#addform').serialize(),
+				success: function(data) {
+					layer.msg(data, {
+						time: 1000
+					}, function() {
+						parent.location.href = parent.location.href;
+					});
+				}
+			});
+		}
+
+		function back() {
+			parent.location.href = parent.location.href;
+		}
+	</script>
+</body>
+</html>

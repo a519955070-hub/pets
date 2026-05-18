@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>登陆</title>
+    <link rel="stylesheet" href="/static/htdlmoban/login.css">
+	<link rel="stylesheet" href="/static/login/css/index.css">
+</head>
+
+<body>
+<canvas class="cavs" width="1575" height="1337"></canvas>
+
+<div class="loginmain">
+    <div class="login-title">
+        <span>管理员登录</span>
+    </div>
+	<form action="{:url('login')}" method="post">
+    <div class="login-con">
+        <div class="login-user">
+            <div class="icon">
+                <img src="/static/login/image/user_icon_copy.png" alt="">
+            </div>
+            <input type="text" name="adminAccount" placeholder="用户名" autocomplete="off" value="">
+        </div>
+        <div class="login-pwd">
+            <div class="icon">
+                <img src="/static/login/image/lock_icon_copy.png" alt="">
+            </div>
+            <input type="password" name="adminPwd" placeholder="密码" autocomplete="off" value="">
+        </div>
+        
+        <div class="login-btn">
+            <input type="submit" value="登录">
+        </div>
+    </div>
+	
+	</form>
+
+</div>	
+
+</body>
+<script src="/static/htdlmoban/login.js"></script>
+</html>

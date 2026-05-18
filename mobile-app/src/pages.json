@@ -1,0 +1,76 @@
+{
+  "easycom": {
+    "autoscan": true,
+    "custom": {}
+  },
+  "pages": [
+    {
+      "path": "pages/home/index",
+      "style": {
+        "navigationBarTitleText": "Pets Home"
+      }
+    },
+    {
+      "path": "pages/login/index",
+      "style": {
+        "navigationBarTitleText": "User Login"
+      }
+    },
+    {
+      "path": "pages/orders/index",
+      "style": {
+        "navigationBarTitleText": "My Orders"
+      }
+    },
+    {
+      "path": "pages/profile/index",
+      "style": {
+        "navigationBarTitleText": "Profile"
+      }
+    },
+    {
+      "path": "pages/goods-detail/index",
+      "style": {
+        "navigationBarTitleText": "Goods Detail"
+      }
+    },
+    {
+      "path": "pages/pet-detail/index",
+      "style": {
+        "navigationBarTitleText": "Pet Detail"
+      }
+    },
+    {
+      "path": "pages/order-detail/index",
+      "style": {
+        "navigationBarTitleText": "Order Detail"
+      }
+    }
+  ],
+  "tabBar": {
+    "color": "#83614f",
+    "selectedColor": "#bc6d46",
+    "backgroundColor": "#fffaf6",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "Home"
+      },
+      {
+        "pagePath": "pages/orders/index",
+        "text": "Orders"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "Profile"
+      }
+    ]
+  },
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "Pets App",
+    "navigationBarBackgroundColor": "#fffaf6",
+    "backgroundColor": "#f6efe8"
+  }
+}

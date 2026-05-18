@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>回复</title>
+	</head>
+	<link rel="stylesheet" href="/static/layui/css/layui.css">
+	<body>
+		
+		<form action="addforums" method="post" id="addform">
+			<input type="hidden" name="fId" value="{$Forum.forum_id}" />
+		<div>
+			<div class="input-group with-padding">
+			  <span class="input-group-addon">回复</span>
+			  <input type="text" class="form-control" name="uContent"  id="uContent" placeholder="请输入" value="">
+			  <span class="input-group-addon"><i class="icon icon-heart"></i></span>
+			</div>
+			
+			
+			
+			<div id="" class="with-padding">
+				<button class="btn btn-block " onclick="sure()"  type="button">提交</button>
+			</div>
+			<div id="" class="with-padding">
+				<button class="btn btn-block " onclick="back()" type="button">返回</button>
+			</div>
+		  </div>
+		</form>
+	</body>
+	<script type="text/javascript">
+		function sure() {
+			
+			var regs = /^([a-zA-Z]|[0-9])(\w|\-)+@[a-zA-Z0-9]+\.([a-zA-Z]{2,4})$/;
+			
+			if($('#uContent').val()==''){
+				layer.open({
+					title:'温馨提示',
+					content:'请输入内容'
+				});
+				
+			}else{
+			$.ajax({
+				type:'post',  //发送方式
+				url:$('#addform').attr('action'), //发送路径
+				data:$('#addform').serialize(),  //打包的数据
+				success:function(data){
+					
+					layer.msg(data,{time:1000},function(){
+						parent.location.href = parent.location.href;//返回上一个路径
+					});
+				}
+			});
+		}                                                               
+		}
+		
+		function back() {
+			parent.location.href = parent.location.href;
+		}
+	</script>
+	<script src="/static/dist/lib/jquery/jquery.js"></script>
+	<script src="/static/layui/layui.js" type="text/javascript" charset="utf-8"></script>
+</html>

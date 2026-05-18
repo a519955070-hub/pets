@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>AI 宠物助手 - 宠物之家</title>
+	<link rel="stylesheet" href="/static/css/modern/theme.css">
+
+	<style>
+		.ai-container {
+			max-width: 800px;
+			margin: 0 auto;
+			padding: var(--space-3xl) var(--space-lg) 64px;
+		}
+
+		/* 页面头部 */
+		.ai-header {
+			text-align: center;
+			margin-bottom: var(--space-3xl);
+		}
+
+		.ai-header__badge {
+			display: inline-block;
+			padding: 4px 14px;
+			background: var(--color-tag-bg);
+			color: var(--color-primary);
+			border-radius: var(--radius-pill);
+			font-size: var(--font-size-sm);
+			font-weight: var(--font-weight-semibold);
+			margin-bottom: var(--space-lg);
+		}
+
+		.ai-header__title {
+			font-size: var(--font-size-3xl);
+			font-weight: var(--font-weight-bold);
+			color: var(--color-text-primary);
+			margin: 0 0 var(--space-md) 0;
+		}
+
+		.ai-header__desc {
+			font-size: var(--font-size-lg);
+			color: var(--color-text-light);
+			margin: 0;
+		}
+
+		/* 快捷提示词 */
+		.quick-prompts {
+			display: flex;
+			flex-wrap: wrap;
+			gap: var(--space-sm);
+			margin-bottom: var(--space-xl);
+		}
+
+		.quick-prompt {
+			padding: 6px 14px;
+			background: var(--color-card);
+			border: 1.5px solid var(--color-border);
+			border-radius: var(--radius-pill);
+			font-size: var(--font-size-sm);
+			color: var(--color-text-tertiary);
+			cursor: pointer;
+			transition: all var(--transition-fast);
+		}
+
+		.quick-prompt:hover {
+			border-color: var(--color-primary);
+			color: var(--color-primary);
+			background: var(--color-tag-bg);
+		}
+
+		/* 输入区 */
+		.ai-input-card {
+			background: var(--color-card);
+			border-radius: var(--radius-xl);
+			border: 1px solid var(--color-border);
+			box-shadow: var(--shadow-xs);
+			padding: var(--space-xl);
+			margin-bottom: var(--space-xl);
+		}
+
+		.ai-textarea {
+			width: 100%;
+			min-height: 100px;
+			padding: 12px;
+			border: 2px solid var(--color-border);
+			border-radius: var(--radius-md);
+			background: var(--color-bg);
+			font-size: var(--font-size-base);
+			color: var(--color-text-secondary);
+			font-family: inherit;
+			resize: vertical;
+			transition: border-color var(--transition-fast);
+			outline: none;
+			box-sizing: border-box;
+		}
+
+		.ai-textarea:focus {
+			border-color: var(--color-primary);
+		}
+
+		.ai-textarea::placeholder {
+			color: var(--color-text-hint);
+			line-height: 1.8;
+		}
+
+		.ai-input-footer {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-top: var(--space-md);
+		}
+
+		.ai-input-hint {
+			font-size: var(--font-size-sm);
+			color: var(--color-text-muted);
+		}
+
+		/* 结果区 */
+		.ai-result {
+			display: none;
+		}
+
+		.ai-result.visible {
+			display: block;
+		}
+
+		.ai-result-card {
+			background: var(--color-card);
+			border-radius: var(--radius-xl);
+			border: 1px solid var(--color-border);
+			box-shadow: var(--shadow-xs);
+			overflow: hidden;
+		}
+
+		.ai-result-header {
+			display: flex;
+			align-items: center;
+			gap: var(--space-md);
+			padding: var(--space-xl);
+			border-bottom: 1px solid var(--color-border);
+			background: linear-gradient(135deg, #fdfcfb 0%, #f8f4f0 100%);
+		}
+
+		.ai-result-icon {
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			background: linear-gradient(135deg, var(--color-primary), #a05a38);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 20px;
+			flex-shrink: 0;
+		}
+
+		.ai-result-meta {
+			flex: 1;
+		}
+
+		.ai-result-meta__title {
+			font-size: var(--font-size-base);
+			font-weight: var(--font-weight-semibold);
+			color: var(--color-text-secondary);
+			margin: 0 0 2px 0;
+		}
+
+		.ai-result-meta__time {
+			font-size: var(--font-size-sm);
+			color: var(--color-text-muted);
+		}
+
+		.ai-result-body {
+			padding: var(--space-xl);
+		}
+
+		/* 推荐宠物卡片 */
+		.pet-recommend {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+			gap: var(--space-lg);
+			margin-bottom: var(--space-xl);
+		}
+
+		.pet-recommend-card {
+			background: var(--color-bg);
+			border-radius: var(--radius-lg);
+			border: 1px solid var(--color-border);
+			padding: var(--space-lg);
+			text-align: center;
+			transition: all var(--transition-fast);
+		}
+
+		.pet-recommend-card:hover {
+			border-color: var(--color-primary);
+			transform: translateY(-2px);
+			box-shadow: var(--shadow-sm);
+		}
+
+		.pet-recommend-card__emoji {
+			font-size: 40px;
+			margin-bottom: var(--space-sm);
+		}
+
+		.pet-recommend-card__name {
+			font-size: var(--font-size-base);
+			font-weight: var(--font-weight-semibold);
+			color: var(--color-text-secondary);
+			margin: 0 0 var(--space-xs) 0;
+		}
+
+		.pet-recommend-card__match {
+			font-size: var(--font-size-xs);
+			color: var(--color-primary);
+			font-weight: var(--font-weight-medium);
+		}
+
+		/* 建议区块 */
+		.advice-section {
+			margin-bottom: var(--space-xl);
+		}
+
+		.advice-section:last-child {
+			margin-bottom: 0;
+		}
+
+		.advice-section__title {
+			display: flex;
+			align-items: center;
+			gap: var(--space-sm);
+			font-size: var(--font-size-base);
+			font-weight: var(--font-weight-semibold);
+			color: var(--color-text-secondary);
+			margin: 0 0 var(--space-md) 0;
+		}
+
+		.advice-list {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-sm);
+		}
+
+		.advice-list li {
+			display: flex;
+			align-items: flex-start;
+			gap: var(--space-sm);
+			font-size: var(--font-size-base);
+			color: var(--color-text-tertiary);
+			line-height: 1.6;
+		}
+
+		.advice-list li::before {
+			content: '•';
+			color: var(--color-primary);
+			font-weight: bold;
+			flex-shrink: 0;
+			margin-top: 2px;
+		}
+
+		/* Loading 状态 */
+		.ai-loading {
+			display: none;
+			text-align: center;
+			padding: var(--space-3xl);
+		}
+
+		.ai-loading.visible {
+			display: block;
+		}
+
+		.ai-loading__dots {
+			display: flex;
+			justify-content: center;
+			gap: 8px;
+			margin-bottom: var(--space-lg);
+		}
+
+		.ai-loading__dot {
+			width: 10px;
+			height: 10px;
+			border-radius: 50%;
+			background: var(--color-primary);
+			animation: dotPulse 1.4s ease-in-out infinite;
+		}
+
+		.ai-loading__dot:nth-child(2) { animation-delay: 0.2s; }
+		.ai-loading__dot:nth-child(3) { animation-delay: 0.4s; }
+
+		@keyframes dotPulse {
+			0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+			40% { transform: scale(1); opacity: 1; }
+		}
+
+		.ai-loading__text {
+			font-size: var(--font-size-base);
+			color: var(--color-text-light);
+		}
+
+		/* 错误状态 */
+		.ai-error {
+			display: none;
+			text-align: center;
+			padding: var(--space-2xl);
+			background: #fef2f2;
+			border-radius: var(--radius-xl);
+			border: 1px solid #fecaca;
+		}
+
+		.ai-error.visible {
+			display: block;
+		}
+
+		.ai-error__icon {
+			font-size: 40px;
+			margin-bottom: var(--space-md);
+		}
+
+		.ai-error__text {
+			font-size: var(--font-size-base);
+			color: #b91c1c;
+			margin: 0;
+		}
+
+		/* 历史记录 */
+		.ai-history {
+			margin-top: var(--space-2xl);
+		}
+
+		.ai-history__title {
+			font-size: var(--font-size-sm);
+			color: var(--color-text-muted);
+			margin-bottom: var(--space-md);
+		}
+
+		.ai-history-item {
+			display: flex;
+			align-items: center;
+			gap: var(--space-md);
+			padding: var(--space-md);
+			background: var(--color-card);
+			border-radius: var(--radius-md);
+			border: 1px solid var(--color-border);
+			margin-bottom: var(--space-sm);
+			cursor: pointer;
+			transition: all var(--transition-fast);
+		}
+
+		.ai-history-item:hover {
+			border-color: var(--color-primary);
+			background: var(--color-tag-bg);
+		}
+
+		.ai-history-item__text {
+			flex: 1;
+			font-size: var(--font-size-sm);
+			color: var(--color-text-tertiary);
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+
+		.ai-history-item__time {
+			font-size: var(--font-size-xs);
+			color: var(--color-text-muted);
+			flex-shrink: 0;
+		}
+
+		/* 响应式 */
+		@media (max-width: 768px) {
+			.ai-header__title {
+				font-size: var(--font-size-2xl);
+			}
+
+			.pet-recommend {
+				grid-template-columns: repeat(2, 1fr);
+			}
+
+			.ai-input-footer {
+				flex-direction: column;
+				align-items: flex-start;
+				gap: var(--space-md);
+			}
+
+			.ai-input-footer .btn {
+				width: 100%;
+			}
+		}
+	</style>
+</head>
+<body>
+	<!-- 导航栏 -->
+	<nav class="navbar">
+		<div class="navbar__container">
+			<a href="{:url('Home/index')}" class="navbar__brand">
+				<img src="/imgs/logo.svg" alt="宠物之家">
+				<span class="navbar__brand-text">🐾 宠物之家</span>
+			</a>
+			<ul class="navbar__nav">
+				<li><a href="{:url('Home/index')}">首页</a></li>
+				<li><a href="{:url('Goods/index')}">宠物商城</a></li>
+				<li><a href="{:url('Forum/index')}">宠物论坛</a></li>
+				<li><a href="{:url('Petphotos/index')}">宠物相册</a></li>
+				<li><a href="{:url('Doctors/index')}">医生风采</a></li>
+				<li><a href="{:url('Ai/index')}" class="active">AI 助手</a></li>
+				<li><a href="{:url('Personal/index')}">个人中心</a></li>
+				<li><a href="{:url('logOut')}">退出</a></li>
+			</ul>
+		</div>
+	</nav>
+
+	<div class="ai-container">
+		<!-- 页面头部 -->
+		<div class="ai-header">
+			<div class="ai-header__badge">✨ AI 智能推荐</div>
+			<h1 class="ai-header__title">🐾 宠物 AI 助手</h1>
+			<p class="ai-header__desc">告诉我你的需求，我来帮你找到最适合的宠物伙伴</p>
+		</div>
+
+		<!-- 快捷提示词 -->
+		<div class="quick-prompts" id="quickPrompts">
+			<button class="quick-prompt" onclick="usePrompt(this)">我是新手，想养一只温顺的狗</button>
+			<button class="quick-prompt" onclick="usePrompt(this)">家里有小孩，预算3000左右</button>
+			<button class="quick-prompt" onclick="usePrompt(this)">平时上班忙，适合养什么</button>
+			<button class="quick-prompt" onclick="usePrompt(this)">想养猫，喜欢安静的品种</button>
+			<button class="quick-prompt" onclick="usePrompt(this)">小户型，适合养什么宠物</button>
+		</div>
+
+		<!-- 输入区 -->
+		<div class="ai-input-card">
+			<textarea
+				id="userInput"
+				class="ai-textarea"
+				placeholder="描述你的养宠需求，例如：&#10;• 我是新手，想养一只温顺一点的狗&#10;• 家里有小孩，预算 3000 左右，推荐什么宠物&#10;• 平时上班忙，适合养什么宠物"
+			></textarea>
+			<div class="ai-input-footer">
+				<span class="ai-input-hint">💡 描述越详细，推荐越精准</span>
+				<button class="btn btn-primary-gradient btn-lg" id="submitBtn" onclick="getRecommendation()">
+					获取推荐
+				</button>
+			</div>
+		</div>
+
+		<!-- Loading 状态 -->
+		<div class="ai-loading" id="aiLoading">
+			<div class="ai-loading__dots">
+				<div class="ai-loading__dot"></div>
+				<div class="ai-loading__dot"></div>
+				<div class="ai-loading__dot"></div>
+			</div>
+			<p class="ai-loading__text">AI 正在分析你的需求...</p>
+		</div>
+
+		<!-- 错误状态 -->
+		<div class="ai-error" id="aiError">
+			<div class="ai-error__icon">😕</div>
+			<p class="ai-error__text" id="aiErrorText">出了点问题，请稍后重试</p>
+		</div>
+
+		<!-- 结果区 -->
+		<div class="ai-result" id="aiResult">
+			<div class="ai-result-card">
+				<div class="ai-result-header">
+					<div class="ai-result-icon">🤖</div>
+					<div class="ai-result-meta">
+						<p class="ai-result-meta__title">AI 宠物助手</p>
+						<p class="ai-result-meta__time" id="resultTime"></p>
+					</div>
+				</div>
+				<div class="ai-result-body" id="resultBody"></div>
+			</div>
+
+			<!-- 历史记录 -->
+			<div class="ai-history" id="aiHistory" style="display:none">
+				<p class="ai-history__title">最近咨询</p>
+				<div id="historyList"></div>
+			</div>
+		</div>
+	</div>
+
+	<!-- 页脚 -->
+	<footer class="footer">
+		<div class="footer-container">
+			<div class="footer-section">
+				<h4>公司</h4>
+				<p><a href="#">关于我们</a></p>
+				<p><a href="#">联系我们</a></p>
+			</div>
+			<div class="footer-section">
+				<h4>功能</h4>
+				<p><a href="{:url('Goods/index')}">宠物商城</a></p>
+				<p><a href="{:url('Doctors/index')}">医生风采</a></p>
+			</div>
+			<div class="footer-section">
+				<h4>联系方式</h4>
+				<p>客服电话：400-123-4567</p>
+				<p>工作时间：9:00-18:00</p>
+			</div>
+		</div>
+	</footer>
+	<div class="footer-copyright">
+		Copyright @2013-2016 在线教育 | 蜀ICP备00000000号
+	</div>
+
+	<script src="/static/dist/lib/jquery/jquery.js"></script>
+	<script src="/static/layui/layui.js"></script>
+	<script src="/static/js/ai-pet.js"></script>
+</body>
+</html>

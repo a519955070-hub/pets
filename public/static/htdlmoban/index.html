@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>登陆</title>
+    <link rel="icon" href="img/loginIcon.png">
+    <link rel="stylesheet" href="./login.css">
+</head>
+
+<body>
+    <div id="box"></div>
+    <div class="login">
+        <div class="login_title">多重都要后台管理</div>
+        <div class="login_container">
+            <div class="login_titles">管理员登陆系统</div>
+            <div class="login_message">
+                <div id="login_message">提示信息</div>
+            </div>
+            <div class="login_user">
+                <img src="./img/user.png">
+                <input id="user" type="text" placeholder="请输入用户名">
+            </div>
+            <div class="login_pwd login_user">
+                <img src="./img/pwd.png">
+                <input id="pwd" type="text" placeholder="请输入密码">
+            </div>
+            <div class="login_remenber">
+                <input id="remenber_pwd" type="checkbox" value="1" checked> 记住密码
+            </div>
+            <div class="login_submit" onclick="login()">
+                <div>登陆</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+<script src="./login.js"></script>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>现代UI样式测试 - 宠物之家</title>
+    <link rel="stylesheet" href="/static/css/modern/theme.css">
+</head>
+<body>
+    <!-- 页面容器 -->
+    <div class="page">
+        <!-- 页面头部 -->
+        <div class="page-header">
+            <h1 class="page-title">🐾 现代UI样式测试</h1>
+            <p class="page-subtitle">验证所有组件和工具类是否正常工作</p>
+        </div>
+
+        <div class="content-wrapper">
+            <!-- 1. 按钮测试 -->
+            <section class="mb-48">
+                <h2 class="text-xl font-semibold mb-16">按钮组件</h2>
+                <div class="flex gap-12 flex-wrap">
+                    <button class="btn btn-primary">主要按钮</button>
+                    <button class="btn btn-primary-gradient">渐变按钮</button>
+                    <button class="btn btn-outline">描边按钮</button>
+                    <button class="btn btn-primary btn-lg">大按钮</button>
+                    <button class="btn btn-primary btn-sm">小按钮</button>
+                </div>
+            </section>
+
+            <!-- 2. 标签测试 -->
+            <section class="mb-48">
+                <h2 class="text-xl font-semibold mb-16">标签组件</h2>
+                <div class="flex gap-8 flex-wrap">
+                    <span class="tag">默认标签</span>
+                    <span class="tag tag-primary">主色标签</span>
+                    <span class="tag tag-gray">灰色标签</span>
+                    <span class="tag tag-male">男性标签</span>
+                    <span class="tag tag-female">女性标签</span>
+                    <span class="tag tag-lg">大标签</span>
+                </div>
+            </section>
+
+            <!-- 3. 输入框测试 -->
+            <section class="mb-48">
+                <h2 class="text-xl font-semibold mb-16">输入框组件</h2>
+                <div style="max-width: 400px;">
+                    <div class="form-group">
+                        <label class="form-label">用户名</label>
+                        <input type="text" class="input" placeholder="请输入用户名">
+                        <div class="form-hint">用户名长度为3-20个字符</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">搜索</label>
+                        <input type="text" class="input input-with-icon" placeholder="搜索宠物...">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. 卡片测试 -->
+            <section class="mb-48">
+                <h2 class="text-xl font-semibold mb-16">卡片组件</h2>
+                <div class="pet-grid">
+                    <!-- 宠物卡片 1 -->
+                    <div class="pet-card">
+                        <div class="pet-card__img-wrap">
+                            <img src="/imgs/dog1.jpg" alt="小橘">
+                            <div class="pet-card__gender male">♂ 公</div>
+                        </div>
+                        <div class="pet-card__body">
+                            <div class="pet-card__header">
+                                <h3 class="pet-card__name">小橘</h3>
+                                <div class="pet-card__price"><em>¥</em>3800</div>
+                            </div>
+                            <div class="pet-card__tags">
+                                <span class="tag">柴犬</span>
+                                <span class="tag tag-gray">1岁</span>
+                            </div>
+                            <p class="pet-card__desc">活泼好动，已打疫苗，健康证明齐全</p>
+                        </div>
+                    </div>
+
+                    <!-- 宠物卡片 2 -->
+                    <div class="pet-card">
+                        <div class="pet-card__img-wrap">
+                            <img src="/imgs/dog4.jpg" alt="小白">
+                            <div class="pet-card__gender female">♀ 母</div>
+                        </div>
+                        <div class="pet-card__body">
+                            <div class="pet-card__header">
+                                <h3 class="pet-card__name">小白</h3>
+                                <div class="pet-card__price"><em>¥</em>2800</div>
+                            </div>
+                            <div class="pet-card__tags">
+                                <span class="tag">边牧</span>
+                                <span class="tag tag-gray">2岁</span>
+                            </div>
+                            <p class="pet-card__desc">温顺可爱，适合家养</p>
+                        </div>
+                    </div>
+
+                    <!-- 宠物卡片 3 -->
+                    <div class="pet-card">
+                        <div class="pet-card__img-wrap">
+                            <img src="/imgs/dog6.png" alt="旺财">
+                            <div class="pet-card__gender male">♂ 公</div>
+                        </div>
+                        <div class="pet-card__body">
+                            <div class="pet-card__header">
+                                <h3 class="pet-card__name">旺财</h3>
+                                <div class="pet-card__price"><em>¥</em>4200</div>
+                            </div>
+                            <div class="pet-card__tags">
+                                <span class="tag">金毛</span>
+                                <span class="tag tag-gray">3岁</span>
+                            </div>
+                            <p class="pet-card__desc">聪明伶俐，训练有素</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. 筛选栏测试 -->
+            <section class="mb-48">
+                <h2 class="text-xl font-semibold mb-16">筛选栏组件</h2>
+                <div class="filter-bar">
+                    <div class="filter-bar__search">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" class="input input-with-icon" placeholder="搜索宠物名称、品种...">
+                        <button class="search-clear">✕</button>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>品种</label>
+                        <button class="filter-btn active">全部</button>
+                        <button class="filter-btn">柴犬</button>
+                        <button class="filter-btn">边牧</button>
+                        <button class="filter-btn">金毛</button>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>性别</label>
+                        <button class="filter-btn active">全部</button>
+                        <button class="filter-btn">公</button>
+                        <button class="filter-btn">母</button>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>年龄</label>
+                        <button class="filter-btn active">全部</button>
+                        <button class="filter-btn">1岁以下</button>
+                        <button class="filter-btn">1-2岁</button>
+                        <button class="filter-btn">2岁以上</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. 分页测试 -->
+            <section class="mb-48">
+                <h2 class="text-xl font-semibold mb-16">分页组件</h2>
+                <div class="pagination">
+                    <button disabled>‹</button>
+                    <button class="active">1</button>
+                    <button>2</button>
+                    <button>3</button>
+                    <button>4</button>
+                    <button>›</button>
+                </div>
+            </section>
+
+            <!-- 7. 工具类测试 -->
+            <section class="mb-48">
+                <h2 class="text-xl font-semibold mb-16">工具类测试</h2>
+                <div class="card p-24">
+                    <h3 class="text-lg font-semibold mb-12">文字样式</h3>
+                    <p class="text-primary mb-8">主文字颜色</p>
+                    <p class="text-secondary mb-8">次文字颜色</p>
+                    <p class="text-light mb-8">浅文字颜色</p>
+                    <p class="text-brand mb-8">品牌色文字</p>
+
+                    <h3 class="text-lg font-semibold mb-12 mt-24">间距工具</h3>
+                    <div class="flex gap-12">
+                        <div class="p-16 bg-primary text-white rounded">padding-16</div>
+                        <div class="p-24 bg-primary text-white rounded">padding-24</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. 加载状态测试 -->
+            <section class="mb-48">
+                <h2 class="text-xl font-semibold mb-16">加载状态</h2>
+                <div class="loading">
+                    <div class="loading__spinner"></div>
+                </div>
+            </section>
+
+            <!-- 9. 空状态测试 -->
+            <section class="mb-48">
+                <h2 class="text-xl font-semibold mb-16">空状态</h2>
+                <div class="empty-state">
+                    <div class="empty-state__icon">📭</div>
+                    <p class="empty-state__text">暂无数据</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // 简单的交互测试
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // 移除同组其他按钮的 active
+                this.parentElement.querySelectorAll('.filter-btn').forEach(b =>
+                    b.classList.remove('active')
+                );
+                // 添加当前按钮的 active
+                this.classList.add('active');
+            });
+        });
+
+        // 卡片点击测试
+        document.querySelectorAll('.pet-card').forEach(card => {
+            card.addEventListener('click', function() {
+                alert('点击了宠物卡片：' + this.querySelector('.pet-card__name').textContent);
+            });
+        });
+
+        console.log('✅ 现代UI样式已加载');
+        console.log('📦 包含组件：卡片、按钮、标签、输入框、筛选栏、分页器');
+        console.log('🎨 颜色体系：主色 #bc6d46');
+    </script>
+</body>
+</html>

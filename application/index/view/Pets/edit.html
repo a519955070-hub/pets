@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title></title>
+	<link rel="stylesheet" href="/static/layui/css/layui.css">
+	<link rel="stylesheet" href="/static/css/admin-theme.css">
+	<style>body{background:#fff;padding:24px}</style>
+</head>
+<body>
+	<form action="update" method="post" id="editform">
+		<input type="hidden" name="petsId" value="{$Pets.pets_id}">
+		<div class="form-group">
+			<label class="form-label">宠物名称</label>
+			<input type="text" class="form-input" name="petsName" value="{$Pets.pets_name}" placeholder="请输入宠物名称">
+		</div>
+		<div class="form-group">
+			<label class="form-label">宠物品种</label>
+			<input type="text" class="form-input" name="petsBreed" value="{$Pets.pets_breed}" placeholder="请输入宠物品种">
+		</div>
+		<div class="form-group">
+			<label class="form-label">宠物性别</label>
+			<select name="petsSex" class="form-input">
+				<option value="公">雄</option>
+				<option value="母" {eq name="Pets.pets_sex" value="母"}selected{/eq}>雌</option>
+			</select>
+		</div>
+		<div class="form-group">
+			<label class="form-label">宠物年龄</label>
+			<input type="text" class="form-input" name="petsAge" value="{$Pets.pets_age}" placeholder="如：3个月">
+		</div>
+		<div class="form-group">
+			<label class="form-label">宠物价格</label>
+			<input type="text" class="form-input" name="petsPrice" value="{$Pets.pets_price}" placeholder="请输入价格">
+		</div>
+		<div class="form-group">
+			<label class="form-label">宠物图片</label>
+			<input type="file" name="image" class="form-input" accept="image/*">
+		</div>
+		<div class="form-actions">
+			<button class="btn-submit" onclick="sure()" type="button">提交</button>
+			<button class="btn-cancel" onclick="back()" type="button">取消</button>
+		</div>
+	</form>
+</body>
+<script src="/static/dist/lib/jquery/jquery.js"></script>
+<script src="/static/layui/layui.js"></script>
+<script>
+	function sure() {
+		var fd=new FormData(document.getElementById("editform"));
+		$.ajax({ type:'post', url:$('#editform').attr('action'), processData:false, contentType:false, data:fd,
+			success:function(data){ layer.msg(data,{time:1000},function(){ parent.location.href=parent.location.href; }); }
+		});
+	}
+	function back(){ parent.location.href=parent.location.href; }
+</script>
+</html>

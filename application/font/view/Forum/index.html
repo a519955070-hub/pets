@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>宠物论坛 - 宠物之家</title>
+
+	<!-- 引入现代UI样式 -->
+	<link rel="stylesheet" href="/static/css/modern/theme.css">
+
+	<style>
+		/* 论坛页面专属样式 */
+		.page {
+			padding-top: 0;
+		}
+
+		.page-container--narrow {
+			max-width: 900px;
+			margin: 0 auto;
+			padding: var(--space-3xl) var(--space-lg) 64px;
+		}
+
+		.page-header {
+			text-align: center;
+			margin-bottom: var(--space-3xl);
+		}
+
+		/* 论坛帖子卡片 */
+		.forum-post {
+			background: var(--color-card);
+			border-radius: var(--radius-xl);
+			border: 1px solid var(--color-border);
+			box-shadow: var(--shadow-xs);
+			padding: var(--space-xl);
+			margin-bottom: var(--space-xl);
+			transition: transform var(--transition-base) var(--ease-out),
+			            box-shadow var(--transition-base) var(--ease-out);
+		}
+
+		.forum-post:hover {
+			transform: translateY(-2px);
+			box-shadow: var(--shadow-md);
+		}
+
+		.forum-post__header {
+			display: flex;
+			justify-content: space-between;
+			align-items: flex-start;
+			margin-bottom: var(--space-md);
+		}
+
+		.forum-post__user {
+			display: flex;
+			align-items: center;
+			gap: var(--space-sm);
+		}
+
+		.forum-post__avatar {
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: #fff;
+			font-weight: var(--font-weight-semibold);
+			font-size: var(--font-size-base);
+		}
+
+		.forum-post__username {
+			font-size: var(--font-size-base);
+			font-weight: var(--font-weight-semibold);
+			color: var(--color-text-secondary);
+		}
+
+		.forum-post__time {
+			font-size: var(--font-size-sm);
+			color: var(--color-text-muted);
+		}
+
+		.forum-post__title {
+			font-size: var(--font-size-xl);
+			font-weight: var(--font-weight-semibold);
+			color: var(--color-text-primary);
+			margin: 0 0 var(--space-md) 0;
+		}
+
+		.forum-post__content {
+			font-size: var(--font-size-base);
+			color: var(--color-text-tertiary);
+			line-height: 1.7;
+			word-wrap: break-word;
+			word-break: break-all;
+			margin: 0;
+		}
+
+		/* 发帖表单 */
+		.post-form {
+			background: var(--color-card);
+			border-radius: var(--radius-xl);
+			border: 1px solid var(--color-border);
+			box-shadow: var(--shadow-xs);
+			padding: var(--space-2xl);
+			margin-top: var(--space-3xl);
+		}
+
+		.post-form__title {
+			font-size: var(--font-size-xl);
+			font-weight: var(--font-weight-semibold);
+			color: var(--color-text-secondary);
+			margin: 0 0 var(--space-xl) 0;
+			text-align: center;
+		}
+
+		.post-form__group {
+			margin-bottom: var(--space-lg);
+		}
+
+		.post-form__label {
+			display: block;
+			font-size: var(--font-size-sm);
+			font-weight: var(--font-weight-medium);
+			color: var(--color-text-secondary);
+			margin-bottom: var(--space-sm);
+		}
+
+		.post-form__input {
+			width: 100%;
+			padding: 12px 16px;
+			border: 2px solid var(--color-border);
+			border-radius: var(--radius-md);
+			background: var(--color-card);
+			font-size: var(--font-size-base);
+			color: var(--color-text-secondary);
+			transition: border-color var(--transition-fast);
+			outline: none;
+			box-sizing: border-box;
+		}
+
+		.post-form__input:focus {
+			border-color: var(--color-primary);
+		}
+
+		.post-form__input::placeholder {
+			color: var(--color-text-hint);
+		}
+
+		.post-form__textarea {
+			min-height: 120px;
+			resize: vertical;
+			font-family: inherit;
+		}
+
+		.post-form__submit {
+			width: 100%;
+			padding: 14px;
+			background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+			color: #fff;
+			border: none;
+			border-radius: var(--radius-lg);
+			font-size: var(--font-size-lg);
+			font-weight: var(--font-weight-semibold);
+			cursor: pointer;
+			transition: opacity var(--transition-fast),
+			            transform var(--transition-fast);
+		}
+
+		.post-form__submit:hover {
+			opacity: 0.9;
+			transform: translateY(-1px);
+		}
+
+		.post-form__submit:active {
+			transform: translateY(0);
+		}
+
+		/* 响应式 */
+		@media (max-width: 768px) {
+			.forum-post__header {
+				flex-direction: column;
+				gap: var(--space-sm);
+			}
+		}
+	</style>
+</head>
+<body>
+	<!-- 导航栏 -->
+	<nav class="navbar">
+		<div class="navbar__container">
+			<a href="{:url('Home/index')}" class="navbar__brand">
+				<img src="/imgs/logo.svg" alt="宠物之家">
+				<span class="navbar__brand-text">🐾 宠物之家</span>
+			</a>
+			<ul class="navbar__nav">
+				<li><a href="{:url('Home/index')}">首页</a></li>
+				<li><a href="{:url('Goods/index')}">宠物商城</a></li>
+				<li><a href="{:url('Forum/index')}" class="active">宠物论坛</a></li>
+				<li><a href="{:url('Petphotos/index')}">宠物相册</a></li>
+				<li><a href="{:url('Doctors/index')}">医生风采</a></li>
+				<li><a href="{:url('Ai/index')}">AI 助手</a></li>
+				<li><a href="{:url('Personal/index')}">个人中心</a></li>
+				<li><a href="{:url('logOut')}">退出</a></li>
+			</ul>
+		</div>
+	</nav>
+
+	<!-- 主内容区 -->
+	<div class="page-container--narrow">
+		<!-- 页面头部 -->
+		<div class="page-header">
+			<h1 class="page-title">💬 宠物论坛</h1>
+			<p class="page-subtitle">分享养宠经验，交流宠物趣事</p>
+		</div>
+
+		<!-- 论坛帖子列表 -->
+		{volist name='forums' id='forum'}
+		<article class="forum-post">
+			<div class="forum-post__header">
+				<div class="forum-post__user">
+					<div class="forum-post__avatar">
+						{$forum->user ? mb_substr($forum->user->getData('user_name'),0,1,'utf-8') : '?'}
+					</div>
+					<span class="forum-post__username">{$forum->user ? htmlspecialchars($forum->user->getData('user_name')) : '已注销'}</span>
+				</div>
+				<time class="forum-post__time">{$forum.creat_time}</time>
+			</div>
+			<h2 class="forum-post__title">{$forum.forum_title|htmlspecialchars}</h2>
+			<p class="forum-post__content">{$forum.forum_content|htmlspecialchars}</p>
+		</article>
+		{/volist}
+
+		<!-- 分页器 -->
+		{notempty name='forums'}
+		<div class="pagination">
+			{$forums->render()}
+		</div>
+		{/notempty}
+
+		<!-- 空状态 -->
+		{empty name='forums'}
+		<div class="empty-state">
+			<div class="empty-state__icon">📭</div>
+			<p class="empty-state__text">暂无帖子，快来发布第一条吧！</p>
+		</div>
+		{/empty}
+
+		<!-- 发帖表单 -->
+		<div class="post-form">
+			<h3 class="post-form__title">✍️ 发布新帖</h3>
+			<form action="add" method="post">
+				<input type="hidden" name="uId" value="{$loginUser.user_id}">
+
+				<div class="post-form__group">
+					<label class="post-form__label">标题</label>
+					<input type="text" name="Title" class="post-form__input" placeholder="请输入标题" required>
+				</div>
+
+				<div class="post-form__group">
+					<label class="post-form__label">内容</label>
+					<textarea name="Content" class="post-form__input post-form__textarea" placeholder="分享你的养宠经验或趣事..." required></textarea>
+				</div>
+
+				<button type="submit" class="post-form__submit">发布帖子</button>
+			</form>
+		</div>
+	</div>
+
+	<!-- 底部 -->
+	<footer class="footer">
+		<div class="footer-container">
+			<div class="footer-section">
+				<h4>公司</h4>
+				<p><a href="#">关于我们</a></p>
+				<p><a href="#">联系我们</a></p>
+				<p><a href="#">加入我们</a></p>
+				<p><a href="#">技术博客</a></p>
+			</div>
+			<div class="footer-section">
+				<h4>合作</h4>
+				<p><a href="#">我要投稿</a></p>
+				<p><a href="#">教师合作</a></p>
+				<p><a href="#">高校合作</a></p>
+				<p><a href="#">友情链接</a></p>
+			</div>
+			<div class="footer-section">
+				<h4>联系方式</h4>
+				<p>客服电话：400-123-4567</p>
+				<p>工作时间：9:00-18:00</p>
+			</div>
+		</div>
+	</footer>
+
+	<!-- 备案号 -->
+	<div class="footer-copyright">
+		Copyright @2013-2016 在线教育 | 蜀ICP备00000000号
+	</div>
+
+	<script src="/static/dist/lib/jquery/jquery.js"></script>
+	<script src="/static/layui/layui.js"></script>
+
+	<script>
+		console.log('✅ 宠物论坛页面已加载现代UI');
+	</script>
+</body>
+</html>

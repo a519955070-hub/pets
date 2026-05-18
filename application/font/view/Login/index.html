@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>登录 - 宠物之家</title>
+	<link rel="stylesheet" href="/static/css/modern/theme.css">
+	<style>
+		body {
+			margin: 0;
+			padding: 0;
+			min-height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			position: relative;
+			overflow: hidden;
+		}
+
+		.login-card {
+			position: relative;
+			z-index: 1;
+			background: rgba(255, 255, 255, 0.95);
+			backdrop-filter: blur(10px);
+			border-radius: var(--radius-xl);
+			box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+			padding: var(--space-3xl);
+			width: 90%;
+			max-width: 420px;
+		}
+
+		.login-header {
+			text-align: center;
+			margin-bottom: var(--space-2xl);
+		}
+
+		.login-title {
+			font-size: var(--font-size-2xl);
+			font-weight: var(--font-weight-bold);
+			color: var(--color-text-primary);
+			margin: 0;
+		}
+
+		.login-subtitle {
+			font-size: var(--font-size-base);
+			color: var(--color-text-light);
+			margin-top: var(--space-sm);
+		}
+
+		.login-form {
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-lg);
+		}
+
+		.form-field {
+			position: relative;
+		}
+
+		.form-field__icon {
+			position: absolute;
+			left: 16px;
+			top: 50%;
+			transform: translateY(-50%);
+			width: 20px;
+			height: 20px;
+			opacity: 0.5;
+		}
+
+		.form-field__input {
+			width: 100%;
+			padding: 14px 16px 14px 48px;
+			border: 2px solid var(--color-border);
+			border-radius: var(--radius-md);
+			background: var(--color-card);
+			font-size: var(--font-size-base);
+			color: var(--color-text-secondary);
+			outline: none;
+			box-sizing: border-box;
+		}
+
+		.form-field__input:focus {
+			border-color: var(--color-primary);
+		}
+
+		.captcha-field {
+			display: flex;
+			gap: var(--space-md);
+			align-items: center;
+		}
+
+		.captcha-field .form-field {
+			flex: 1;
+		}
+
+		.captcha-img {
+			width: 120px;
+			height: 48px;
+			border-radius: var(--radius-md);
+			cursor: pointer;
+			border: 2px solid var(--color-border);
+		}
+
+		.login-btn {
+			width: 100%;
+			padding: 14px;
+			background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+			color: #fff;
+			border: none;
+			border-radius: var(--radius-md);
+			font-size: var(--font-size-lg);
+			font-weight: var(--font-weight-semibold);
+			cursor: pointer;
+		}
+
+		.login-btn:hover {
+			opacity: 0.9;
+		}
+
+		.register-btn {
+			background: transparent;
+			border: 2px solid var(--color-primary);
+			color: var(--color-primary);
+		}
+
+		.register-btn:hover {
+			background: var(--color-primary);
+			color: #fff;
+		}
+
+		.forgot-link {
+			text-align: center;
+			margin-top: var(--space-lg);
+		}
+
+		.forgot-link a {
+			color: var(--color-text-light);
+			text-decoration: none;
+			font-size: var(--font-size-sm);
+		}
+	</style>
+</head>
+<body>
+	<div class="login-card">
+		<div class="login-header">
+			<h1 class="login-title">宠物之家</h1>
+			<p class="login-subtitle">欢迎回来，请登录您的账号</p>
+		</div>
+
+		<div id="login-error" style="display:none;color:#ef4444;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:8px;"></div>
+
+		<form id="login-form" class="login-form">
+			<div class="form-field">
+				<img src="/static/login/image/user_icon_copy.png" alt="" class="form-field__icon">
+				<input type="text" name="userAccount" class="form-field__input" placeholder="请输入用户名" autocomplete="off" required>
+			</div>
+
+			<div class="form-field">
+				<img src="/static/login/image/lock_icon_copy.png" alt="" class="form-field__icon">
+				<input type="password" name="userPwd" class="form-field__input" placeholder="请输入密码" autocomplete="off" required>
+			</div>
+
+			<div class="captcha-field">
+				<div class="form-field">
+					<img src="/static/login/image/key.png" alt="" class="form-field__icon">
+					<input type="text" name="verify" class="form-field__input" placeholder="请输入验证码" autocomplete="off" required>
+				</div>
+				<img src="{:url('verify')}" alt="验证码" id="captcha" class="captcha-img" title="点击刷新验证码">
+			</div>
+
+			<button type="button" class="login-btn" onclick="doLogin()">登录</button>
+			<button type="button" class="login-btn register-btn" onclick="addUser()">注册账号</button>
+
+			<div class="forgot-link">
+				<a href="javascript:void(0)" onclick="find()">忘记密码？</a>
+			</div>
+		</form>
+	</div>
+
+	<script src="/static/dist/lib/jquery/jquery.js"></script>
+	<script src="/static/layui/layui.js"></script>
+	<script src="/static/login/js/ban.js"></script>
+	<script>
+		$('#captcha').click(function() {
+			this.src = "{:url('verify')}?" + Math.random();
+		});
+
+		function doLogin() {
+			var $err = $('#login-error');
+			$.ajax({
+				type: 'post',
+				url: "{:url('login')}",
+				data: $('#login-form').serialize(),
+				dataType: 'json',
+				success: function(res) {
+					if (res.code === 1) {
+						window.location.href = res.url;
+					} else {
+						$err.text(res.msg).show();
+						$('#captcha').trigger('click');
+					}
+				}
+			});
+		}
+
+		function addUser() {
+			layer.open({
+				type: 2,
+				scrollbar: false,
+				title: '用户注册',
+				area: ['480px', '620px'],
+				content: '{:url("Login/add")}',
+				success: function(layero, index) {
+					layer.iframeAuto(index);
+				}
+			});
+		}
+
+		function find() {
+			layer.open({
+				type: 2,
+				scrollbar: false,
+				title: '找回密码',
+				area: ['600px', '420px'],
+				content: '{:url("Login/find")}',
+				success: function(layero, index) {
+					layer.iframeAuto(index);
+				}
+			});
+		}
+	</script>
+</body>
+</html>

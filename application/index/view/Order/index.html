@@ -47,6 +47,19 @@
 		background: #2563EB;
 		color: #fff;
 	}
+	/* 分页器 */
+	.pagination { display:inline-flex; gap:4px; list-style:none; margin:0; padding:0; }
+	.pagination li a, .pagination li span {
+		display:inline-flex; align-items:center; justify-content:center;
+		min-width:32px; height:32px; padding:0 10px; border-radius:8px;
+		font-size:13px; color:var(--text-secondary); text-decoration:none;
+		border:1px solid var(--border); background:#fff; transition:all 0.15s;
+	}
+	.pagination li.active span {
+		background:var(--primary); color:#fff; border-color:var(--primary);
+	}
+	.pagination li a:hover { background:var(--primary-light); color:var(--primary); border-color:var(--primary); }
+	.pagination li.disabled span { color:#ccc; cursor:default; }
 	.order-upgrade-tip {
 		margin-bottom: 16px;
 		padding: 14px 16px;

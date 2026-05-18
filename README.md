@@ -2,6 +2,24 @@
 
 基于 ThinkPHP 5.x 的宠物电商平台，包含前台用户端、后台管理端和 APP RESTful API。使用 Vibe Coding（Claude + Codex）方式开发与重构。
 
+## 截图
+
+| 前台首页 | AI 助手 |
+|---------|---------|
+| ![首页](docs/screenshots/1.png) | ![AI助手](docs/screenshots/2.png) |
+
+| AI 推荐结果 | 后台 Dashboard |
+|------------|---------------|
+| ![AI结果](docs/screenshots/3.png) | ![Dashboard](docs/screenshots/4.png) |
+
+| 商品分析 | 商品管理 |
+|---------|---------|
+| ![商品分析](docs/screenshots/5.png) | ![商品管理](docs/screenshots/6.png) |
+
+| 订单管理 |
+|---------|
+| ![订单管理](docs/screenshots/7.png) |
+
 ## 功能
 
 ### 前台用户端
